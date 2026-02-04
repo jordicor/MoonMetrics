@@ -1,0 +1,64 @@
+{% extends "AcceseoMoonmetricsBundle:Default:layout.html.twig" %}
+
+{% block css_extra %}
+  <link href="{{asset('bundles/acceseomoonmetrics/css/bootstrap-social.css')}}" rel="stylesheet">
+  <link href="//netdna.bootstrapcdn.com/font-awesome/4.0.3/css/font-awesome.min.css" rel="stylesheet">
+{% endblock %}
+
+{% block contents %}
+ 
+            <form  role="form" class="form-horizontal fos_user_registration_register" action="{{ path('hwi_oauth_connect_registration', {'key': key}) }}" {{ form_enctype(form) }} method="POST" class="hwi_oauth_registration_register">
+<div class="row">{{ form_errors(form) }}</div>    
+<div class="form-group">
+    <label for="fos_user_registration_form_username" class="col-xs-4 control-label">
+    {{ 'form.username'|trans({}, 'FOSUserBundle') }}
+    </label>
+    <div class="col-xs-6">
+        {{ form_widget(form.username) }}
+    </div>
+</div> 
+<div class="form-group">
+    <label for="fos_user_registration_form_email" class="col-xs-4 control-label">
+    {{ 'form.email'|trans({}, 'FOSUserBundle') }}
+    </label>
+    <div class="col-xs-6">
+        {{ form_widget(form.email) }}
+    </div>
+</div> 
+<div class="form-group">
+    <label for="fos_user_registration_form_plainPassword_first" class="col-xs-4 control-label">
+    {{ 'form.password'|trans({}, 'FOSUserBundle') }}
+    </label>
+    <div class="col-xs-6">
+        {{ form_widget(form.plainPassword.first) }}
+    </div>
+</div> 
+<div class="form-group">
+    <label for="fos_user_registration_form_plainPassword_second" class="col-xs-4 control-label">
+    {{ 'form.password_confirmation'|trans({}, 'FOSUserBundle') }}
+    </label>
+    <div class="col-xs-6">
+        {{ form_widget(form.plainPassword.second) }}
+    </div>
+</div> 
+    {{ form_rest(form) }}
+
+    <br>
+     <div class="col-sm-offset-2 col-xs-10">
+        <div class="row">
+            <div class="col-lg-6">
+                <input class="btn btn-lg btn-success" role="button" type="submit" value="{{ 'connect.registration.submit'|trans({}, 'HWIOAuthBundle') }}"/>
+            </div>
+            <div class="col-lg-6">
+                <a href="{{ path('fos_user_registration_register') }}" class="btn btn-lg btn-danger" role="button">{{ 'connect.registration.cancel' | trans({}, 'HWIOAuthBundle') }}</a>
+            </div>
+        </div>
+    </div>
+</form>
+</div>
+<div class="col-lg-6">
+{% if userInformation.profilePicture is not empty %}
+    <img src="{{ userInformation.profilePicture }}" />
+{% endif %}
+</div>
+{% endblock %}

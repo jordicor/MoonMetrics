@@ -1,0 +1,8 @@
+{% macro plot(placeholder_name_id, stats) %}
+<script type="text/javascript">
+  $(document).ready(function() {
+    var {{placeholder_name_id}} =[{{stats|raw}}];
+    $.plot("#{{placeholder_name_id}}-placeholder", [{{placeholder_name_id}}], flot_options);
+  });
+</script>
+{% endmacro %}

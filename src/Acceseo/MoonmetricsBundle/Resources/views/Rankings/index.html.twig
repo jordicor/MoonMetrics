@@ -1,0 +1,249 @@
+{% extends "AcceseoMoonmetricsBundle:Default:layout.html.twig" %}
+{% block og_extra %}
+{% endblock %}
+
+{% block js_extra %} 
+<script src="{{asset('bundles/acceseomoonmetrics/js/combined.min.js')}}"></script> 
+{% endblock %}
+
+{% block css_extra %}
+<link href="{{asset('bundles/acceseomoonmetrics/css/rankings.css')}}" rel="stylesheet">
+{% endblock %}
+
+{% if ('mostviewed' in app.request.uri|split('/')|last) %}
+	{% set bymost = 'by views' %}
+{% endif %}
+
+
+{% if ('mostsubscribed' in app.request.uri|split('/')|last)  %}  
+	{% set bymost = 'by subscribers' %}
+{% endif %}
+
+{% block meta_description %} Top {{rankings.topn}} Youtubers {{bymost}} {% endblock %}
+{% block og_description %} Top {{rankings.topn}} Youtubers {{bymost}} {% endblock %}
+
+
+{% block title %} Top {{rankings.topn}} Youtubers {{bymost}} | Youtube Stats | Moonmetrics{% endblock %}
+{% block og_title %} Top {{rankings.topn}} Youtubers {{bymost}} | Youtube Stats | Moonmetrics {% endblock %}
+
+{% block contents %}
+<div class="col-md-3" id="sidebar">
+  <div id="sidebar-menus">
+    <h2><strong>Rankings</strong></h2>
+    <h3><a href="#">TOP Youtubers</a></h3>
+    <h3>By views</h3>
+    <ul>
+      <li><a href="/youtube/top/10/youtubers/mostviewed">Top 10 Youtubers</a></li>
+      <li><a href="/youtube/top/50/youtubers/mostviewed">Top 50 Youtubers</a></li>
+      <li><a href="/youtube/top/100/youtubers/mostviewed">Top 100 Youtubers</a></li>
+    </ul>
+    <h3>By Subs</h3>
+    <ul>
+      <li><a href="/youtube/top/10/youtubers/mostsubscribed">Top 10 Youtubers</a></li>
+      <li><a href="/youtube/top/50/youtubers/mostsubscribed">Top 50 Youtubers</a></li>
+      <li><a href="/youtube/top/100/youtubers/mostsubscribed">Top 100 Youtubers</a></li>
+    </ul>    
+  </div>
+  <div class="sidebar-banner">
+	<script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+	<!-- MM Skyscraper 160x600 Rankings -->
+	<ins class="adsbygoogle"
+	     style="display:inline-block;width:160px;height:600px"
+	     data-ad-client="ca-pub-1067536753468383"
+	     data-ad-slot="9068218702"></ins>
+	<script>
+	(adsbygoogle = window.adsbygoogle || []).push({});
+	</script>
+  </div>
+</div>
+<div class="col-md-9" id="main-content">
+  <div class="row">
+    <div class="col-md-8">
+      <form  id="channelForm" class="input-group  input-group-lg">
+        <input type="text" id="channelForm-input" class="form-control" placeholder="{{'layout.search.channel.placeholder'|trans({}, 'Moonmetrics')}}">
+        <span class="input-group-addon"> <span class="glyphicon glyphicon-search"></span> </span>
+      </form>
+    </div>
+    <div class="col-md-4  social pull-right">
+      <h3>Follow!</h3>
+      <ul id="social-icons" class="pull-right">
+        {# <li class="rss"><a href="#"><span>RSS</span></a></li> #}
+        <li class="fb"><a href="https://www.facebook.com/moonmetrics" rel="nofollow" target = "_blank" alt = "MoonMetrics Facebook" title = "MoonMetrics Facebook Profile"><span>Facebook</span></a></li>
+        <li class="tw"><a href="https://twitter.com/moonmetrics" rel="nofollow" target = "_blank" alt = "MoonMetrics Twitter" title = "MoonMetrics Twitter Profile"><span>Twitter</span></a></li>
+        {# <li class="yo"><a href="https://www.youtube.com/moonmetrics" rel="nofollow" target = "_blank" alt = "MoonMetrics Youtube" title = "MoonMetrics Youtube Profile"><span>Youtube</span></a></li> #}
+      </ul>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-12" id="banner-superior">
+		<script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+		<!-- MoonMetrics Header 728x90 Rankings -->
+		<ins class="adsbygoogle"
+		     style="display:inline-block;width:728px;height:90px"
+		     data-ad-client="ca-pub-1067536753468383"
+		     data-ad-slot="6114752307"></ins>
+		<script>
+		(adsbygoogle = window.adsbygoogle || []).push({});
+		</script>
+    </div>
+  </div>
+  <div class="row">
+  	<div id="rowheader">
+  		<div class="col-1-row-1">
+  			<span id="light-blue">TOP {{rankings.topn}}</span><span id="light-grey"> YOUTUBERS</span>
+		</div>
+		<div class="col-2">
+			{% if ('mostviewed' in app.request.uri|split('/')|last) or ('mostsubscribed' in app.request.uri|split('/')|last)  %}  
+				<a href="mostviewed" class="ranking-button">Views</a>
+				<a href="mostsubscribed" class="ranking-button">Subscribers</a>
+			{% else %}
+				<a href="{{app.request.uri}}/mostviewed" class="ranking-button">Views</a>
+				<a href="{{app.request.uri}}/mostsubscribed" class="ranking-button">Subscribers</a>
+			{% endif %}							
+		</div>
+  		<div class="col-1-row-2">
+  			<ul>
+				<li><a href="{{ app.request.uri|replace({ (rankings.topn): '10' }) }}">TOP 10</a></li>
+				<li><a href="{{ app.request.uri|replace({ (rankings.topn): '50' }) }}">TOP 50</a></li>
+				<li><a href="{{ app.request.uri|replace({ (rankings.topn): '100' }) }}">TOP 100</a></li>
+  			</ul>
+		</div>
+		
+  	</div>
+  </div>
+
+  {% set arr={'':''} %}
+  {% for rank, c in rankings.subscriberCount_past %}
+  	{% set arr = arr|merge({(c.title):loop.index}) %}  
+  {% endfor %}
+    
+   
+  {% for rank, c in rankings.subscriberCount %}
+      
+  <div class="row-{{ cycle(['blue','white'],loop.index) }}" id="ranking">
+  	<div class="col-1">
+  		<div id="layer-thumb">
+  			<img src="{{c.thumbnail}}" alt="{{c.title}}"/>
+  		</div>
+  		<div id="layer-play">
+  		</div>
+    </div>
+  	<div class="col-2">
+  		<span id="rank-num">{{rank + 1}}</span>
+  	</div>
+    <div class="col-3">
+      <div class="col-3-row-1">
+        <h3>{{c.title}}</h3>
+      </div>
+      <div class="col-3-row-2" id="cat-ranking">
+          <ul>
+		  {% if arr[c.title] is not defined %}
+		  	{% set arr = arr|merge({(c.title):loop.index+1}) %}  
+			<li>Previous position: New !</li>		  	
+		  {% else %}
+			<li>Previous position: {{arr[c.title]}}</li>
+		  {% endif %}  
+          </ul>
+      </div>
+      <div class="col-3-row-3" id="stats-ranking">
+        <ul>
+          <li><span id="views"><span class="num-stats-ranking">{{(c.channelStatistics|last).viewCount|number_format(0, '.', ',')}} </span><span class="text-stats-ranking">Views</span></span></li>
+          <li><span id="subscribers"><span class="num-stats-ranking">{{(c.channelStatistics|last).subscriberCount|number_format(0, '.', ',')}} </span><span class="text-stats-ranking">Subscribers</span></span></li>
+        </ul>          
+      </div>
+    </div>
+    <div class="col-4">
+    	{% if loop.index > (arr[c.title]) %}
+    	   	<div id="downarrow"></div>
+		{% else %}
+			{% if loop.index < (arr[c.title]) %}
+	    	   	<div id="uparrow"></div>
+	    	{% else %}
+	    	   	<div id="equalarrow"></div>
+	    	{% endif %}
+	    {% endif %}   	
+    </div>
+  </div>
+      
+      
+      
+      
+  {% endfor %}
+
+
+{#
+  
+  <div class="row-blue" id="ranking">
+  	<div class="col-1">
+  		<div id="layer-thumb">
+  			<img src="https://yt3.ggpht.com/-dSJu0husQ3M/AAAAAAAAAAI/AAAAAAAAAAA/YLkJeekBTOk/s88-c-k-no/photo.jpg" alt="Relaxing Music"/>
+  		</div>
+  		<div id="layer-play">
+  		</div>
+    </div>
+  	<div class="col-2">
+  		<span id="rank-num">02</span>
+  	</div>
+    <div class="col-3">
+      <div class="col-3-row-1">
+        <h3>Relaxing Music</h3>
+      </div>
+      <div class="col-3-row-2" id="cat-ranking">
+          <ul>
+            <li><span>Minecraft</span></li>
+            <li><span>Gaming</span></li>
+            <li><span>Funny</span></li>
+          </ul>
+      </div>
+      <div class="col-3-row-3" id="stats-ranking">
+        <ul>
+          <li><span id="views"><span class="num-stats-ranking">2,302,111 </span><span class="text-stats-ranking">Views</span></span></li>
+          <li><span id="subscribers"><span class="num-stats-ranking">450,000 </span><span class="text-stats-ranking">Subscribers</span></span></li>
+        </ul>          
+      </div>
+    </div>
+    <div class="col-4">
+     	<div id="equalarrow"></div>
+    </div>
+  </div>
+  
+  <div class="row-white" id="ranking">
+  	<div class="col-1">
+  		<div id="layer-thumb">
+  			<img src="https://yt3.ggpht.com/-bGH_ADQCvVo/AAAAAAAAAAI/AAAAAAAAAAA/KLNIitU9_QU/s88-c-k-no/photo.jpg" alt="Hola Soy German"/>
+  		</div>
+  		<div id="layer-play">
+  		</div>
+    </div>
+  	<div class="col-2">
+  		<span id="rank-num">03</span>
+  	</div>
+    <div class="col-3">
+      <div class="col-3-row-1">
+        <h3>Hola Soy German</h3>
+      </div>
+      <div class="col-3-row-2" id="cat-ranking">
+          <ul>
+            <li><span>Minecraft</span></li>
+            <li><span>Gaming</span></li>
+            <li><span>Funny</span></li>
+          </ul>
+      </div>
+      <div class="col-3-row-3" id="stats-ranking">
+        <ul>
+          <li><span id="views"><span class="num-stats-ranking">2,302,111 </span><span class="text-stats-ranking">Views</span></span></li>
+          <li><span id="subscribers"><span class="num-stats-ranking">450,000 </span><span class="text-stats-ranking">Subscribers</span></span></li>
+        </ul>          
+      </div>
+    </div>
+    <div class="col-4">
+     	<div id="downarrow"></div>
+    </div>
+  </div>
+#}  
+
+</div>
+{% endblock %}
+
+{% block last_body %}
+{% endblock %} 

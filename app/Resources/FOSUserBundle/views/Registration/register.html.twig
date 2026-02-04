@@ -1,0 +1,12 @@
+{% extends "AcceseoMoonmetricsBundle:Default:layout.html.twig" %}
+
+{% block css_extra %}
+  <link href="{{asset('bundles/acceseomoonmetrics/css/bootstrap-social.css')}}" rel="stylesheet">
+  <link href="//netdna.bootstrapcdn.com/font-awesome/4.0.3/css/font-awesome.min.css" rel="stylesheet">
+{% endblock %}
+
+{% block contents %}
+  {% block fos_user_content %}
+    {% include "FOSUserBundle:Registration:register_content.html.twig" %}
+  {% endblock fos_user_content %}
+{% endblock %}

@@ -1,0 +1,40 @@
+# Symfony
+/app/cache/*
+/app/logs/*
+!app/cache/.gitkeep
+!app/logs/.gitkeep
+/app/config/parameters.yml
+/build/
+/vendor/
+/bin/
+
+# Configuration files with sensitive data
+/app/config/parameters.yml
+
+# Composer
+composer.phar
+
+# IDE and editors
+/.idea/
+*.sublime-project
+*.sublime-workspace
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Test coverage
+/coverage/
+
+# Dumps and databases
+*.rdb
+*.sql.gz
+
+# Temporary files
+*.lock
+*.tmp
+*.bak

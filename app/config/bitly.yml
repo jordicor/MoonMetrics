@@ -1,0 +1,6 @@
+rukbat_bitly:
+    key: YOUR_BITLY_API_KEY # Required
+    login: YOUR_BITLY_LOGIN # Required
+    password: null
+    clientid: null
+    secret: null

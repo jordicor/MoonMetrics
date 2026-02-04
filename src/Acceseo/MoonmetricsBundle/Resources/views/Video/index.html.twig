@@ -1,0 +1,220 @@
+{% extends "AcceseoMoonmetricsBundle:Default:layout.html.twig" %}
+
+{% block js_extra %}
+	<script src="{{asset('bundles/acceseomoonmetrics/js/flot/jquery.flot.min.js')}}"></script>
+	<script src="{{asset('bundles/acceseomoonmetrics/js/flot/jquery.flot.time.js')}}"></script>
+	<script src="{{asset('bundles/acceseomoonmetrics/js/flot/jquery.flot.selection.js')}}"></script>
+	<script src="{{asset('bundles/acceseomoonmetrics/js/flot_options.js')}}"></script>
+	<script src="{{asset('bundles/acceseomoonmetrics/js/humanify.jQuery.js')}}"></script>
+{% endblock %}
+
+{% block title %}
+    {{video.title}}
+{% endblock %}
+
+{% block contents %}
+	<div class="row">
+		<div class="col-lg-7"></div>
+		<div class="col-lg-1"><a class="right" href="{{path('youtube_v_fresh', {video_id : video.platformVideoId})}}"><span class="glyphicon glyphicon-refresh"></span></a></div>
+		<form  id="videoForm" class="input-group col-lg-4">
+			<span class="input-group-addon">
+				<span class="glyphicon glyphicon-search"></span>
+			</span>
+			<input type="text" id="videoForm-input" class="form-control" placeholder="{{'layout.search.video.placeholder'|trans({}, 'Moonmetrics')}}">
+		</form>
+	</div>
+
+	<div class="row">
+		<div class="col-lg-6">
+			<div class="row">
+				<div class="col-lg-12">
+					<h4><a href="{{video.getVideoUrl}}">{{video.title}}</a> ({{video.publishedAt|date}})</h4>
+					<div class="row">
+						<div class="col-lg-4">
+							<a href="#" class="thumbnail">
+								<img src="{{video.thumbnail}}" alt="{{video.title}}"></img>
+							</a>
+						</div>
+						<div class="col-lg-8">
+							<p>{{video.description}}</p>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="row">
+				<br>
+				<div class="col-lg-6">
+					<h4>{{'layout.about.video'|trans({}, 'Moonmetrics')}}</h4>
+					<ul class="list-group">
+			  			<li class="list-group-item">
+			    				<a id="video_channel" class="badge badge-success" href="{{path('youtube_c', {q : video.channel.platformChannelId})}}">{{video.channel.title}}</a>
+			   				 {{'layout.video.channel'|trans({}, 'Moonmetrics')}}
+						</li>
+			  			<li class="list-group-item">
+			    				<span id="video_views" class="badge">{{(video.videoStatistics|last).viewCount}}</span>
+			   				 {{'layout.total.views'|trans({}, 'Moonmetrics')}}
+						</li>
+			  			<li class="list-group-item">
+			    				<span id="video_comments" class="badge">{{(video.videoStatistics|last).commentCount}}</span>
+			   				 {{'layout.total.comments'|trans({}, 'Moonmetrics')}}
+						</li>
+			  			<li class="list-group-item">
+			    				<span id="video_favorites" class="badge">{{(video.videoStatistics|last).favoriteCount}}</span>
+			   				 {{'layout.video.favorites'|trans({}, 'Moonmetrics')}}
+						</li>
+			  			<li class="list-group-item">
+			    				<span id="video_likes" class="badge">{{(video.videoStatistics|last).likeCount}}</span>
+			   				 {{'layout.video.likes'|trans({}, 'Moonmetrics')}}
+						</li>
+			  			<li class="list-group-item">
+			    				<span id="video_dislikes" class="badge">{{(video.videoStatistics|last).dislikeCount}}</span>
+			   				 {{'layout.video.dislikes'|trans({}, 'Moonmetrics')}}
+						</li>
+					</ul>
+				</div>
+				<div class="col-lg-6">
+					<h4>{{'layout.about.video'|trans({}, 'Moonmetrics')}}</h4>
+					<ul class="list-group">
+			  			<li class="list-group-item">
+			    				<span id="average_duration" class="badge"></span>
+			   				 {{'layout.video.duration'|trans({}, 'Moonmetrics')}}
+						</li>
+			  			<li class="list-group-item">
+			    				<span id="average_title" class="badge"> {{averages.title ~ ' ' ~ 'layout.unit.characters'|trans({}, 'Moonmetrics')}}</span>
+			   				 {{'layout.average.title'|trans({}, 'Moonmetrics')}}
+						</li>
+			  			<li class="list-group-item">
+			    				<span id="average_description" class="badge"> {{averages.description ~ ' ' ~ 'layout.unit.characters'|trans({}, 'Moonmetrics')}}</span>
+			   				 {{'layout.average.description'|trans({}, 'Moonmetrics')}}
+						</li>
+			  		</ul>
+				</div>
+			</div>
+		</div>
+		<div class="col-lg-6">
+			<div class="row">
+				<div class="col-log-12">
+					<h4>{{'layout.graph.views'|trans({},'Moonmetrics')}}</h4>
+					<div id="views-placeholder" class="flot-placeholder"></div>
+				</div>
+			</div>
+			<br>
+			<div class="row">
+				<div class="col-log-12">
+					<h4>{{'layout.graph.likes'|trans({},'Moonmetrics')}}</h4>
+					<div id="likes-placeholder" class="flot-placeholder"></div>
+				</div>
+			</div>
+			<br>
+			<div class="row">
+				<div class="col-log-12">
+					<h4>{{'layout.graph.comments'|trans({},'Moonmetrics')}}</h4>
+					<div id="comments-placeholder" class="flot-placeholder"></div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="row">
+		<h4>{{'layout.stats.last.30'|trans({},'Moonmetrics')}}</h4>
+		<table class="table">
+			<thead>
+				<tr>
+					<th>{{'layout.stats.header.video.date'|trans({},'Moonmetrics')}}</th>
+					<th>{{'layout.stats.header.video.views'|trans({},'Moonmetrics')}}</th>
+					<th>{{'layout.stats.header.video.favorites'|trans({},'Moonmetrics')}}</th>
+					<th>{{'layout.stats.header.video.comments'|trans({},'Moonmetrics')}}</th>
+					<th>{{'layout.stats.header.video.likes'|trans({},'Moonmetrics')}}</th>
+					<th>{{'layout.stats.header.video.dislikes'|trans({},'Moonmetrics')}}</th>
+				</tr>
+			</thead>
+			<tbody>
+				{% set previous = false %}
+				{% for key, stat in month_stats|reverse %}
+					{% if loop.last %}
+					<tr>
+						<td>{{stat.timestamp|date}}</td>
+						<td>{{stat.viewCount}}</td>
+						<td>{{stat.favoriteCount}}</td>
+						<td>{{stat.commentCount}}</td>
+						<td>{{stat.likeCount}}</td>
+						<td>{{stat.dislikeCount}}</td>
+					</tr>
+					{% else %}
+					{% set next = month_stats[month_stats|keys[loop.revindex0 - 1]] %}
+					<tr>
+						<td>{{stat.timestamp|date}}</td>
+						<td>{{stat.viewCount}}
+							{% set index = stat.viewCount - next.viewCount %}
+							{% if index > 0 %}
+								{% set badge = ' badge-success' %}
+							{% elseif index < 0 %}
+								{% set badge = ' badge-danger' %}
+							{% else %}
+								{% set badge = '' %}
+							{% endif %}
+							<span class="badge{{badge}}">{{ (index >= 0 ? '+') ~ index }}</span>
+						</td>
+						<td>{{stat.favoriteCount}}
+							{% set index = stat.favoriteCount - next.favoriteCount %}
+							{% if index > 0 %}
+								{% set badge = ' badge-success' %}
+							{% elseif index < 0 %}
+								{% set badge = ' badge-danger' %}
+							{% else %}
+								{% set badge = '' %}
+							{% endif %}
+							<span class="badge{{badge}}">{{ (index >= 0 ? '+') ~ index }}</span>
+						</td>
+						<td>{{stat.commentCount}}
+							{% set index = stat.commentCount - next.commentCount %}
+							{% if index > 0 %}
+								{% set badge = ' badge-success' %}
+							{% elseif index < 0 %}
+								{% set badge = ' badge-danger' %}
+							{% else %}
+								{% set badge = '' %}
+							{% endif %}
+							<span class="badge{{badge}}">{{ (index >= 0 ? '+') ~ index }}</span>
+						</td>
+						<td>{{stat.likeCount}}
+							{% set index = stat.likeCount - next.likeCount %}
+							{% if index > 0 %}
+								{% set badge = ' badge-success' %}
+							{% elseif index < 0 %}
+								{% set badge = ' badge-danger' %}
+							{% else %}
+								{% set badge = '' %}
+							{% endif %}
+							<span class="badge{{badge}}">{{ (index >= 0 ? '+') ~ index }}</span>
+						</td>
+						<td>{{stat.dislikeCount}}
+							{% set index = stat.dislikeCount - next.dislikeCount %}
+							{% if index < 0 %}
+								{% set badge = ' badge-success' %}
+							{% elseif index > 0 %}
+								{% set badge = ' badge-danger' %}
+							{% else %}
+								{% set badge = '' %}
+							{% endif %}
+							<span class="badge{{badge}}">{{ (index >= 0 ? '+') ~ index }}</span>
+						</td>
+					</tr>
+					{% endif %}
+				{% endfor %}
+			</tbody>
+		</table>
+	</div>
+{% endblock %}
+
+{% block last_body %}
+	{% import "AcceseoMoonmetricsBundle:Macros:search.html.twig" as search_js %}
+	{{search_js.video_search('videoForm', 'placeholder')}}
+
+	{% import "AcceseoMoonmetricsBundle:Macros:humanify.html.twig" as humanify_js %}
+	{{humanify_js.humanify('#average_duration', averages.seconds)}}
+
+	{% import "AcceseoMoonmetricsBundle:Macros:flot.html.twig" as flot_js %}
+	{{flot_js.plot('views', stats_views)}}
+	{{flot_js.plot('likes', stats_likes)}}
+	{{flot_js.plot('comments', stats_comments)}}
+{% endblock %}

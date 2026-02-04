@@ -1,0 +1,78 @@
+body {
+  padding-bottom: 20px;
+}
+
+.marketing{
+	padding-left: 30px;
+}
+
+.footer {
+  padding-right: 15px;
+  padding-left: 15px;
+}
+
+.header {
+  border-bottom: 1px solid #e5e5e5;
+  width:1024px;
+  height:200px;
+}
+
+.header h3 {
+  padding-bottom: 19px;
+  margin-top: 0;
+  margin-bottom: 0;
+  line-height: 40px;
+}
+
+.footer {
+  padding-top: 19px;
+  color: #777;
+  border-top: 1px solid #e5e5e5;
+}
+
+.container {
+  width: 1024px;
+  padding-left: 0px !important;
+}
+.container-narrow > hr {
+  margin: 30px 0;
+}
+
+.marketing {
+  margin: 20px 0;
+}
+
+.marketing p + h4 {
+  margin-top: 28px;
+}
+
+.flot-placeholder{
+  height: 200px;
+}
+
+.right{
+  padding-top: 10px;
+  margin-right: -10px !important;
+  float:right;
+}
+
+.mar-10-t{
+  margin-top: 10px
+}
+
+.clear{
+  clear:both;
+}
+
+.badge-warning{
+  background-color:#c09853 !important;
+}
+.badge-danger{
+  background-color:#b94a48 !important;
+}
+.badge-success{
+  background-color:#468847 !important;
+}
+.badge-info{
+  background-color:#3a87ad !important;
+}

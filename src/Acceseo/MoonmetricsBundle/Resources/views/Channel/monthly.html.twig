@@ -1,0 +1,364 @@
+{% extends "AcceseoMoonmetricsBundle:Default:layout.html.twig" %}
+
+{% block canonical %}
+    {% if canonical is defined %}
+      <link rel="canonical" href="{{url('youtube_c', {'q' : channel.getCanonicalTitle })}}" />
+    {% endif %}
+{% endblock %}
+{% block og_extra %}
+
+{% endblock %}
+
+{% block js_extra %} 
+<script src="{{asset('bundles/acceseomoonmetrics/js/combined.min.js')}}"></script> 
+{# <script src="{{asset('bundles/acceseomoonmetrics/js/flot/jquery.flot.min.js')}}"></script> 
+<script src="{{asset('bundles/acceseomoonmetrics/js/flot/jquery.flot.time.js')}}"></script> 
+<script src="{{asset('bundles/acceseomoonmetrics/js/flot/jquery.flot.selection.js')}}"></script> 
+<script src="{{asset('bundles/acceseomoonmetrics/js/flot_options.js')}}"></script> 
+<script src="{{asset('bundles/acceseomoonmetrics/js/humanify.jQuery.js')}}"></script> 
+<script src="{{asset('bundles/acceseomoonmetrics/js/jqcloud-1.0.4.js')}}"></script> #}
+{# <script src="{{asset('bundles/acceseomoonmetrics/js/highstock.js')}}"></script> #}
+{# <script src="{{asset('bundles/acceseomoonmetrics/js/exporting.js')}}"></script> #}
+{#                <script>$(function() {
+	$.getJSON('http://www.highcharts.com/samples/data/jsonp.php?filename=aapl-c.json&callback=?', function(data) {
+
+		// Create the chart
+		$('#container').highcharts('StockChart', {
+			
+
+			rangeSelector : {
+				inputEnabled: $('#container').width() > 480,
+				selected : 1
+			},
+
+			title : {
+				text : 'Total Views per month for Crowdat'
+			},
+
+			series : [{
+				name : 'Total Views per month for Crowdat',
+				data : data,
+				type : 'areaspline',
+				threshold : null,
+				tooltip : {
+					valueDecimals : 2
+				},
+				fillColor : {
+					linearGradient : {
+						x1: 0, 
+						y1: 0, 
+						x2: 0, 
+						y2: 1
+					},
+					stops : [
+						[0, Highcharts.getOptions().colors[0]], 
+						[1, Highcharts.Color(Highcharts.getOptions().colors[0]).setOpacity(0).get('rgba')]
+					]
+				}
+			}]
+		});
+	});
+});
+</script> #}
+<script>
+  $( function() {
+    $('.pretty-number').prettyNumber();
+    $('#mostviewed').click(function() {
+      $.get("{{path('youtube_c_mostviewed', {q : channel.platformChannelId})}}", function(data) {
+        if(!data.error){
+//          var src = $('#vplayer').attr('src');
+//          var vid = src.substring(0,src.lastIndexOf("/"))+'/'+data.video;
+//          $('#vplayer').attr('src', vid);
+
+          $("#ytlink").attr("href", "https://www.youtube.com/watch?v="+data.video);
+          $('#ytlink').text(data.title);          
+
+          $('#vplayer_title').text('Most viewed');
+          $('#vtitle').text(data.title);
+          $('#mostviewed').css({ 'font-weight': 'bold' });
+          $('#mostliked').css({ 'font-weight': 'normal' });
+          $('#lastuploaded').css({ 'font-weight': 'normal' });
+        }
+      });
+    });
+    $('#mostliked').click(function() {
+      $.get("{{path('youtube_c_mostliked', {q : channel.platformChannelId})}}", function(data) {
+        if(!data.error){
+//          var src = $('#vplayer').attr('src');
+//          var vid = src.substring(0,src.lastIndexOf("/"))+'/'+data.video;
+//          $('#vplayer').attr('src', vid);
+
+          $("#ytlink").attr("href", "https://www.youtube.com/watch?v="+data.video);
+          $('#ytlink').text(data.title);          
+
+          $('#vplayer_title').text('Most liked');
+          $('#vtitle').text(data.title);
+          $('#mostviewed').css({ 'font-weight': 'normal' });
+          $('#mostliked').css({ 'font-weight': 'bold' });
+          $('#lastuploaded').css({ 'font-weight': 'normal' });
+        }
+      });
+    });
+    $('#lastuploaded').click(function() {
+      $.get("{{path('youtube_c_lastvideo', {q : channel.platformChannelId})}}", function(data) {
+        if(!data.error){
+//          var src = $('#vplayer').attr('src');
+//          var vid = src.substring(0,src.lastIndexOf("/"))+'/'+data.video;
+//          $('#vplayer').attr('src', vid);
+
+          $("#ytlink").attr("href", "https://www.youtube.com/watch?v="+data.video);
+          $('#ytlink').text(data.title);          
+          
+          $('#vplayer_title').text('Last Video');
+          $('#vtitle').text(data.title);
+          $('#mostviewed').css({ 'font-weight': 'normal' });
+          $('#mostliked').css({ 'font-weight': 'normal' });
+          $('#lastuploaded').css({ 'font-weight': 'bold' });
+        }
+      });
+    });
+   $('#lastuploaded').trigger('click'); 
+  });
+</script> 
+{# <script>
+$(document).ready(function(){
+	$('a[href^="#"]').on('click',function (e) {
+	    e.preventDefault();
+
+	    var target = this.hash,
+	    $target = $(target);
+
+	    $('html, body').stop().animate({
+	        'scrollTop': $target.offset().top
+	    }, 900, 'swing', function () {
+	        window.location.hash = target;
+	    });
+	});
+});
+</script> #}
+{% endblock %}
+
+{% block css_extra %}
+<link href="{{asset('bundles/acceseomoonmetrics/css/jqcloud.css')}}" rel="stylesheet">
+{% endblock %}
+
+{% block meta_description %}{{channel.title}} last 30 days Youtube Stats. Full month Youtube Statistics for {{ channel.uploader ? channel.uploader.canonicalUsername|capitalize : channel.title }}, daily gained subscribers, total subs, daily views, monthly views..{% endblock %}
+
+{% block og_description %}{{channel.title}} last 30 days Youtube Stats. Full month Youtube Statistics for {{ channel.uploader ? channel.uploader.canonicalUsername|capitalize : channel.title }}, daily gained subscribers, total subs, daily views, monthly views..{% endblock %}
+
+
+{% block title %}{{channel.title}} last 30 days Youtube Stats | Moonmetrics{% endblock %}
+{% block og_title %}{{channel.title}} last 30 days Youtube Stats | Moonmetrics{% endblock %}
+
+{% block contents %}
+<div class="col-md-3" id="sidebar">
+  <div id="sidebar-menus">
+    <h2>Main <strong>Video Statistics</strong></h2>
+    <h3><a href="#">Last 30 days</a></h3>
+    <ul>
+      <li class="views"><a href="#views">Stats</a></li>
+      <li class="subscribers"><a href="#backlinks">Backlinks</a></li>
+      <li class="future"><a href="#growth">Growth</a></li>
+    </ul>
+    <h3><a href="#">Videos</a></h3>
+    <ul>
+      <li class="viewed"><a href="#">Most Viewed</a></li>
+      <li class="liked"><a href="#">Most Liked</a></li>
+      <li class="last"><a href="#">Last video upload</a></li>
+    </ul>
+    <h3><a href="#ytstats">Stats</a></h3>
+    <h3><a href="{{path('youtube_c_checklist', {channel_id: channel.platformChannelId})}}">SEO Checklist</a></h3>
+  </div>
+  <div class="sidebar-banner">
+    <script data-cfasync="false" async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+    <!-- MM Skyscraper 160x600 -->
+    <ins class="adsbygoogle"
+        style="display:inline-block;width:160px;height:600px"
+        data-ad-client="ca-pub-1067536753468383"
+        data-ad-slot="4954688301"></ins>
+    <script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+  </div>
+</div>
+<div class="col-md-9" id="main-content">
+  <div class="row">
+    <div class="col-md-8">
+      <form  id="channelForm" class="input-group  input-group-lg">
+        <input type="text" id="channelForm-input" class="form-control" placeholder="{{'layout.search.channel.placeholder'|trans({}, 'Moonmetrics')}}">
+        <span class="input-group-addon"> <span class="glyphicon glyphicon-search"></span> </span>
+      </form>
+    </div>
+    <div class="col-md-4  social pull-right">
+      <h3>Follow!</h3>
+      <ul id="social-icons" class="pull-right">
+        {# <li class="rss"><a href="#"><span>RSS</span></a></li> #}
+        <li class="fb"><a href="https://www.facebook.com/moonmetrics" rel="nofollow" target = "_blank" alt = "MoonMetrics Facebook" title = "MoonMetrics Facebook Profile"><span>Facebook</span></a></li>
+        <li class="tw"><a href="https://twitter.com/moonmetrics" rel="nofollow" target = "_blank" alt = "MoonMetrics Twitter" title = "MoonMetrics Twitter Profile"><span>Twitter</span></a></li>
+        {# <li class="yo"><a href="https://www.youtube.com/moonmetrics" rel="nofollow" target = "_blank" alt = "MoonMetrics Youtube" title = "MoonMetrics Youtube Profile"><span>Youtube</span></a></li> #}
+      </ul>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-12" id="banner-superior"> 
+      <script data-cfasync="false" async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+      <!-- MoonMetrics Header 728x90 -->
+      <ins class="adsbygoogle"
+         style="display:inline-block;width:728px;height:90px"
+         data-ad-client="ca-pub-1067536753468383"
+         data-ad-slot="8047755503"></ins>
+      <script>
+       (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </div>
+  </div>
+  {% if channel.videos|length == 0%}
+  <div class="mar-10-t alert alert-info alert-dismissable">
+    <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+    {{ 'layout.notice.no.videos.indexed'|trans({}, 'Moonmetrics')}} <a href="{{path('youtube_c_indexall', {q: channel.platformChannelId})}}"><span class="glyphicon glyphicon-ok"></span>{{'misc.here'|trans({}, 'Moonmetrics')}}</a> </div>
+  {% endif %} 
+  <!-- first stats block -->
+  <div class="col-md-12" id="first-stats">
+    <div class="row">
+      <div class="col-md-10">
+        <div class="row">
+          <div class="col-md-2"> <a href="#" class="thumbnail"> <img src="{{channel.thumbnail}}" alt="{{channel.title}}"></img> </a> </div>
+          <div class="col-md-10">
+            <h4><a href="{{channel.getChannelUrl}}">{{channel.title}}</a> ({{channel.publishedAt|date}}) <a href="{{path('youtube_c_checklist', {channel_id: channel.platformChannelId})}}"><span class="glyphicon glyphicon-check"></span></a></h4>
+            <p>{{channel.description}}</p>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-12 stat-boxes">
+            <div class="col-md-4 stat-box">
+              <h4>Views last 30 days</h4>
+              <h3> <span class="pretty-number"> {{global_info.last_month_views}} </span> </h3>
+            </div>
+            <div class="col-md-4 stat-box">
+              <h4>Total suscribers</h4>
+              <h3> <span class="pretty-number"> {{(channel.channelStatistics|last).subscriberCount}} </span> </h3>
+            </div>
+            <div class="col-md-4 stat-box">
+              <h4>Estimated Earnings</h4>
+              <h3 id="estimated"><span class="pretty-number">{{global_info.last_month_estimation.min}}</span> - <span class="pretty-number">{{global_info.last_month_estimation.max}}</span>$</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+      {# <div class="col-md-2" id="metrics-ranks">
+        <h4>Metrics Ranks</h4>
+        <h3>75</h3>
+      </div> #}
+    </div>
+    <!-- fin de first stats block --> 
+  </div>
+  <div class="row">
+    <div class="col-md-12">
+      <div id="tabs">
+        <!-- Nav tabs -->
+        <ul class="nav nav-tabs" role="tablist">
+          <li class="active views"><a href="#views" role="tab" data-toggle="tab">{{channel.title}} Stats, Last 30 days</a></li>
+        </ul>
+        <!-- Tab panes -->
+        <div class="tab-content">
+          <div class="tab-pane fade in active" id="views">
+            <div class="content tableviews">
+              <table class="table borderless">
+                <thead>
+                  <tr>
+                    <th>{{'layout.stats.header.channel.date'|trans({},'Moonmetrics')}}</th>
+                    <th>Change</th>
+                    <th>{{'layout.stats.header.channel.subscribers'|trans({},'Moonmetrics')}}</th>
+                    <th>Change</th>
+                    <th>{{'layout.stats.header.channel.views'|trans({},'Moonmetrics')}}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                
+                {% set previous = false %}
+                {% set month_stats = month_stats|reverse|slice(0,31) %}
+                {% for key, stat in month_stats %}
+                {% if loop.last %}
+{#              <tr>
+                  <td>{{stat.timestamp|date('Y-m-d')}}</td>
+                  <td><span>{{stat.subscriberCount|number_format(0, '.', ',')}}</span></td>
+                  <td><span>{{stat.viewCount|number_format(0, '.', ',')}}</span></td>
+                </tr>
+#}
+                {% else %}
+                {% set next = month_stats[month_stats|keys[loop.index0 + 1]] %}
+                <tr>
+                  <td class="oswaldlight">{{stat.timestamp|date('Y-m-d')}}</td>
+                  <td>{% set index = stat.subscriberCount - next.subscriberCount %}
+                    {% if index > 0 %}
+                    {% set label = ' label-success' %}
+                    {% elseif index < 0 %}
+                    {% set label = ' label-danger' %}
+                    {% else %}
+                    {% set label = '' %}
+                    {% endif %} <span class="label label{{label}}">{{ (index >= 0 ? '+') ~ index|number_format(0, '.', ',') }}</span></td>
+		  </td>
+                  <td><span class="oswaldlight">{{stat.subscriberCount|number_format(0, '.', ',')}}</span></td>
+                  <td>{% set index = stat.viewCount - next.viewCount %}
+                    {% if index > 0 %}
+                    {% set label = ' label-success' %}
+                    {% elseif index < 0 %}
+                    {% set label = ' label-danger' %}
+                    {% else %}
+                    {% set label = '' %}
+                    {% endif %} <span class="label label{{label}}">{{ (index >= 0 ? '+') ~ index|number_format(0, '.', ',') }}</span></td>
+		  </td>
+                  <td><span class="oswaldlight">{{stat.viewCount|number_format(0, '.', ',')}}</span></td>
+                </tr>
+                {% endif %}
+                {% endfor %}
+                  </tbody>
+                
+              </table>
+              </div>
+              <div class="content chartviews" style="display:none">
+              <div id="highchart"> 
+             
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-12" id="banner-inferior"> 
+
+    </div>
+  </div>
+  <div class="row"> 
+    <!-- second stats block -->
+    <div id="second-stats">
+     </div>
+    </div>
+    <!-- fin de second stats block --> 
+  </div>
+</div>
+{% endblock %}
+
+{% block footer_stats %}
+    <div class="footer-stats">
+        <h4>{{channel.title}} Views last 30 days</h4>
+        <h3><span class="pretty-number"> {{global_info.last_month_views}} </span> </h3>
+    </div>
+{% endblock %}
+
+{% block last_body %}
+	{% import "AcceseoMoonmetricsBundle:Macros:search.html.twig" as search_js %}
+	{{search_js.channel_search('channelForm', 'placeholder')}}
+
+	{% import "AcceseoMoonmetricsBundle:Macros:humanify.html.twig" as humanify_js %}
+	{# {{humanify_js.humanify('#total_time', total_uploaded)}} #}
+	{{humanify_js.humanify('#average_duration', averages.seconds)}}
+	{{humanify_js.humanify('#average_gap', averages.gap)}}
+
+	{% import "AcceseoMoonmetricsBundle:Macros:flot.html.twig" as flot_js %}
+	{{flot_js.plot('views', stats_views)}}
+	{{flot_js.plot('subscribers', stats_subscribers)}}
+	{{flot_js.plot('comments', stats_comments)}}
+{% endblock %} 

@@ -1,0 +1,480 @@
+{% extends "AcceseoMoonmetricsBundle:Default:layout.html.twig" %}
+
+{% block js_extra %}
+	<script src="{{asset('bundles/acceseomoonmetrics/js/humanify.jQuery.js')}}"></script>
+{% endblock %}
+
+{% block meta_description %}
+	{{channel.title}} youtube channel review. Optimize youtube channel. Improve keywords density, get more youtube backlinks. Get better youtube channel. Youtube SEO tips
+{% endblock %}
+
+{% block title %}
+	{{channel.title}} Youtube Review | Moonmetrics
+{% endblock %}
+
+{% block contents %}
+	<div class="row">
+		<div class="col-lg-7"></div>
+		<div class="col-lg-1"><a class="right" href="{{path('youtube_c_fresh', {q : channel.getPlatformChannelId})}}"><span class="glyphicon glyphicon-refresh"></span></a></div>
+		<form  id="channelForm" class="input-group col-lg-4">
+			<span class="input-group-addon">
+				<span class="glyphicon glyphicon-search"></span>
+			</span>
+			<input type="text" id="channelForm-input" class="form-control" placeholder="{{'layout.search.channel.placeholder'|trans({}, 'Moonmetrics')}}">
+		</form>
+	</div>
+	{% if channel.videos|length == 0%}
+	<div class="mar-10-t alert alert-info alert-dismissable">
+		<button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+		{{ 'layout.notice.no.videos.indexed'|trans({}, 'Moonmetrics')}} <a href="{{path('youtube_c_indexall', {q: channel.platformChannelId})}}"><span class="glyphicon glyphicon-ok"></span>{{'misc.here'|trans({}, 'Moonmetrics')}}</a>
+	</div>
+	{% endif %}
+<center>
+	<script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+	<!-- MoonMetrics Header 728x90 SEO Checklist -->
+	<ins class="adsbygoogle"
+	     style="display:inline-block;width:728px;height:90px"
+	     data-ad-client="ca-pub-1067536753468383"
+	     data-ad-slot="5362715906"></ins>
+	<script>
+	(adsbygoogle = window.adsbygoogle || []).push({});
+	</script>
+</center>
+	<div class="row">
+		<div class="col-lg-12">
+			<div class="row">
+				<div class="col-lg-12">
+					<h4><a href="{{channel.getChannelUrl}}">{{channel.title}}</a> ({{channel.publishedAt|date}})</h4>
+					<div class="row">
+						<div class="col-lg-4">
+							<a href="#" class="thumbnail">
+								<img src="{{channel.thumbnail}}" alt="{{channel.title}}"></img>
+							</a>
+						</div>
+						<div class="col-lg-8">
+							<p>{{channel.description}}</p>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="row">
+				<br>
+				<div class="col-lg-12">
+					<h4>{{'layout.checklist.sections.global.info'|trans({}, 'Moonmetrics')}}</h4>
+					<ul class="list-group">
+			  			<li class="list-group-item">
+			    				<span id="last_month_total_views" class="badge">{{global_info.last_month_views}}</span>
+			   				 {{'layout.checklist.items.last.month.total.views'|trans({}, 'Moonmetrics')}}
+						</li>
+			  			<li class="list-group-item">
+			    				<span id="total_subscribers" class="badge">{{global_info.total_subscribers}}</span>
+			   				 {{'layout.checklist.items.total.subscribers'|trans({}, 'Moonmetrics')}}
+						</li>
+			  			<li class="list-group-item">
+			  				{% set check_item = global_info.detected_language %}
+			  				{% if check_item is not null %}
+								{% set check_text = check_item|keys|first|capitalize %}
+								{% if check_item|first > 0.25 %}
+									{% set check_badge = 'badge-success' %}
+								{% else %}
+									{% set check_badge = '' %}
+								{% endif %}
+							{% else %}
+								{% set check_text = 'misc.na'|trans({}, 'Moonmetrics') %}
+								{% set check_badge = '' %}
+			  				{% endif %}
+			    				<span id="global_info_detected_language" class="badge {{check_badge}}">{{check_text}}</span>
+			   				 {{'layout.checklist.items.global.info.detected.language'|trans({}, 'Moonmetrics')}}
+						</li>
+			  			<li class="list-group-item">
+			    				<span id="last_month_estimation_max" class="badge badge-success">{{global_info.last_month_estimation.max ~ ' €'}}</span><span id="last_month_estimation_min" class="badge badge-warning">{{global_info.last_month_estimation.min ~ ' €'}}</span>
+			   				 {{'layout.checklist.items.last.month.earnings.estimated'|trans({}, 'Moonmetrics')}}
+						</li>
+					</ul>
+				</div>
+			</div>
+			<div class="row">
+				<br>
+				<div class="col-lg-12">
+					<h4>{{'layout.checklist.sections.branding'|trans({}, 'Moonmetrics')}}</h4>
+					<ul class="list-group">
+			  			<li class="list-group-item">
+			  				{% set check_item = branding.thumbnail %}
+			  				{% if check_item %}
+								{% set check_badge = 'badge-success' %}
+								{% set check_icon = 'ok' %}
+							{% else %}
+								{% set check_badge = 'badge-danger' %}
+								{% set check_icon = 'remove' %}
+			  				{% endif %}
+			    				<span id="branding_thumbnail" class="badge {{check_badge}}"><span class="glyphicon glyphicon-{{check_icon}}"></span></span>
+			   				 {{'layout.checklist.items.branding.thumbnail'|trans({}, 'Moonmetrics')}}
+						</li>
+			  			<li class="list-group-item">
+			  				{% set check_item = branding.bannerImage %}
+			  				{% if check_item %}
+								{% set check_badge = 'badge-success' %}
+								{% set check_icon = 'ok' %}
+							{% else %}
+								{% set check_badge = 'badge-danger' %}
+								{% set check_icon = 'remove' %}
+			  				{% endif %}
+			    				<span id="branding_banner_image" class="badge {{check_badge}}"><span class="glyphicon glyphicon-{{check_icon}}"></span></span>
+			   				 {{'layout.checklist.items.branding.banner.image'|trans({}, 'Moonmetrics')}}
+						</li>
+			  			<li class="list-group-item">
+			  				{% set check_item = branding.unsubscribedTrailer %}
+			  				{% if check_item %}
+								{% set check_badge = 'badge-success' %}
+								{% set check_icon = 'ok' %}
+							{% else %}
+								{% set check_badge = 'badge-danger' %}
+								{% set check_icon = 'remove' %}
+			  				{% endif %}
+			    				<span id="branding_unsubscribed_trailer" class="badge {{check_badge}}"><span class="glyphicon glyphicon-{{check_icon}}"></span></span>
+			   				 {{'layout.checklist.items.branding.unsubscribed.trailer'|trans({}, 'Moonmetrics')}}
+						</li>
+			  			<li class="list-group-item">
+			  				{% set check_item = branding.description %}
+			  				{% if check_item %}
+								{% set check_badge = 'badge-success' %}
+								{% set check_icon = 'ok' %}
+							{% else %}
+								{% set check_badge = 'badge-danger' %}
+								{% set check_icon = 'remove' %}
+			  				{% endif %}
+			    				<span id="branding_description" class="badge {{check_badge}}"><span class="glyphicon glyphicon-{{check_icon}}"></span></span>
+			   				 {{'layout.checklist.items.branding.description'|trans({}, 'Moonmetrics')}}
+						</li>
+			  			<li class="list-group-item">
+			  				{% set check_item = branding.keywords %}
+			  				{% if check_item %}
+								{% set check_badge = 'badge-success' %}
+								{% set check_icon = 'ok' %}
+							{% else %}
+								{% set check_badge = 'badge-danger' %}
+								{% set check_icon = 'remove' %}
+			  				{% endif %}
+			    				<span id="branding_keywords" class="badge {{check_badge}}"><span class="glyphicon glyphicon-{{check_icon}}"></span></span>
+			   				 {{'layout.checklist.items.branding.keywords'|trans({}, 'Moonmetrics')}}
+						</li>
+			  			<li class="list-group-item">
+			  				{% set check_item = branding.showRelatedChannels %}
+			  				{% if check_item %}
+								{% set check_badge = 'badge-success' %}
+								{% set check_icon = 'ok' %}
+							{% else %}
+								{% set check_badge = 'badge-danger' %}
+								{% set check_icon = 'remove' %}
+			  				{% endif %}
+			    				<span id="branding_show_related_channels" class="badge {{check_badge}}"><span class="glyphicon glyphicon-{{check_icon}}"></span></span>
+			   				 {{'layout.checklist.items.branding.show.related.channels'|trans({}, 'Moonmetrics')}}
+						</li>
+			  			<li class="list-group-item">
+			  				{% set check_item = branding.showBrowseView %}
+			  				{% if check_item %}
+								{% set check_badge = 'badge-success' %}
+								{% set check_icon = 'ok' %}
+							{% else %}
+								{% set check_badge = 'badge-danger' %}
+								{% set check_icon = 'remove' %}
+			  				{% endif %}
+			    				<span id="branding_show_browse_view" class="badge {{check_badge}}"><span class="glyphicon glyphicon-{{check_icon}}"></span></span>
+			   				 {{'layout.checklist.items.branding.show.browse.view'|trans({}, 'Moonmetrics')}}
+						</li>
+			  			<li class="list-group-item">
+			  				{% set check_item = branding.featuredChannelsUrls %}
+			  				{% if check_item %}
+								{% set check_badge = 'badge-success' %}
+								{% set check_icon = 'ok' %}
+							{% else %}
+								{% set check_badge = 'badge-danger' %}
+								{% set check_icon = 'remove' %}
+			  				{% endif %}
+			    				<span id="branding_featured_channels_urls" class="badge {{check_badge}}"><span class="glyphicon glyphicon-{{check_icon}}"></span></span>
+			   				 {{'layout.checklist.items.branding.featured.channels.urls'|trans({}, 'Moonmetrics')}}
+						</li>
+			  			<li class="list-group-item">
+			  				{% set check_item = branding.headerLinks.custom %}
+			  				{% if check_item %}
+								{% set check_badge = 'badge-success' %}
+								{% set check_icon = 'ok' %}
+							{% else %}
+								{% set check_badge = 'badge-danger' %}
+								{% set check_icon = 'remove' %}
+			  				{% endif %}
+			    				<span id="branding_header_links_custom" class="badge {{check_badge}}"><span class="glyphicon glyphicon-{{check_icon}}"></span></span>
+			   				 {{'layout.checklist.items.branding.header.links.custom'|trans({}, 'Moonmetrics')}}
+						</li>
+			  			<li class="list-group-item">
+			  				{% set check_item = branding.headerLinks.social %}
+			  				{% if check_item %}
+								{% set check_badge = 'badge-success' %}
+								{% set check_icon = 'ok' %}
+							{% else %}
+								{% set check_badge = 'badge-danger' %}
+								{% set check_icon = 'remove' %}
+			  				{% endif %}
+			    				<span id="branding_header_links_social" class="badge {{check_badge}}"><span class="glyphicon glyphicon-{{check_icon}}"></span></span>
+			   				 {{'layout.checklist.items.branding.header.links.social'|trans({}, 'Moonmetrics')}}
+						</li>
+			  			<li class="list-group-item">
+			  				{% set check_item = branding.headerLinks.subscribe %}
+			  				{% if check_item %}
+								{% set check_badge = 'badge-success' %}
+								{% set check_icon = 'ok' %}
+							{% else %}
+								{% set check_badge = 'badge-danger' %}
+								{% set check_icon = 'remove' %}
+			  				{% endif %}
+			    				<span id="branding_header_links_subscribe" class="badge {{check_badge}}"><span class="glyphicon glyphicon-{{check_icon}}"></span></span>
+			   				 {{'layout.checklist.items.branding.header.links.subscribe'|trans({}, 'Moonmetrics')}}
+						</li>
+			  			<li class="list-group-item">
+			  				{% set check_item = branding.videoDescriptionsLinks.social %}
+			  				{% if check_item %}
+								{% set check_badge = 'badge-success' %}
+								{% set check_icon = 'ok' %}
+							{% else %}
+								{% set check_badge = 'badge-danger' %}
+								{% set check_icon = 'remove' %}
+			  				{% endif %}
+			    				<span id="branding_video_descriptions_links_social" class="badge {{check_badge}}"><span class="glyphicon glyphicon-{{check_icon}}"></span></span>
+			   				 {{'layout.checklist.items.branding.video.descriptions.links.social'|trans({}, 'Moonmetrics')}}
+						</li>
+			  			<li class="list-group-item">
+			  				{% set check_item = branding.videoDescriptionsLinks.subscribe %}
+			  				{% if check_item %}
+								{% set check_badge = 'badge-success' %}
+								{% set check_icon = 'ok' %}
+							{% else %}
+								{% set check_badge = 'badge-danger' %}
+								{% set check_icon = 'remove' %}
+			  				{% endif %}
+			    				<span id="branding_video_descriptions_links_subscribe" class="badge {{check_badge}}"><span class="glyphicon glyphicon-{{check_icon}}"></span></span>
+			   				 {{'layout.checklist.items.branding.video.descriptions.links.subscribe'|trans({}, 'Moonmetrics')}}
+						</li>
+			  			<li class="list-group-item">
+			  				{% set check_item = branding.contactEmail %}
+			  				{% if check_item %}
+								{% set check_badge = 'badge-success' %}
+								{% set check_icon = 'ok' %}
+							{% else %}
+								{% set check_badge = 'badge-danger' %}
+								{% set check_icon = 'remove' %}
+			  				{% endif %}
+			    				<span id="branding_contact_email" class="badge {{check_badge}}"><span class="glyphicon glyphicon-{{check_icon}}"></span></span>
+			   				 {{'layout.checklist.items.branding.contact.email'|trans({}, 'Moonmetrics')}}
+						</li>
+					</ul>
+				</div>
+			</div>
+			<div class="row">
+				<br>
+				<div class="col-lg-12">
+					<h4>{{'layout.checklist.sections.content'|trans({}, 'Moonmetrics')}}</h4>
+					<ul class="list-group">
+			  			<li class="list-group-item">
+			  				{% set check_item = content.playlists %}
+			  				{% if check_item %}
+								{% set check_badge = 'badge-success' %}
+								{% set check_icon = 'ok' %}
+							{% else %}
+								{% set check_badge = 'badge-danger' %}
+								{% set check_icon = 'remove' %}
+			  				{% endif %}
+			    				<span id="content_playlists" class="badge {{check_badge}}"><span class="glyphicon glyphicon-{{check_icon}}"></span></span>
+			   				 {{'layout.checklist.items.content.playlists'|trans({}, 'Moonmetrics')}}
+						</li>
+			  			<li class="list-group-item">
+			  				{% set check_item = content.playlistDescriptions %}
+			  				{% if check_item %}
+								{% set check_badge = 'badge-success' %}
+								{% set check_icon = 'ok' %}
+							{% else %}
+								{% set check_badge = 'badge-danger' %}
+								{% set check_icon = 'remove' %}
+			  				{% endif %}
+			    				<span id="content_playlist_descriptions" class="badge {{check_badge}}"><span class="glyphicon glyphicon-{{check_icon}}"></span></span>
+			   				 {{'layout.checklist.items.content.playlist.descriptions'|trans({}, 'Moonmetrics')}}
+						</li>
+			  			<li class="list-group-item">
+			    				<span id="content_playlist_items" class="badge">{{content.playlistItems}}</span>
+			   				 {{'layout.checklist.items.content.playlist.items'|trans({}, 'Moonmetrics')}}
+						</li>
+			  			<li class="list-group-item">
+			  				{% set check_item = content.durationJuice %}
+			  				{% if check_item %}
+								{% set check_badge = 'badge-success' %}
+								{% set check_icon = 'ok' %}
+							{% else %}
+								{% set check_badge = 'badge-danger' %}
+								{% set check_icon = 'remove' %}
+			  				{% endif %}
+			    				<span id="content_duration_juice" class="badge {{check_badge}}"><span class="glyphicon glyphicon-{{check_icon}}"></span></span>
+			   				 {{'layout.checklist.items.content.duration.juice'|trans({}, 'Moonmetrics')}}
+						</li>
+					</ul>
+				</div>
+			</div>
+			<div class="row">
+				<br>
+				<div class="col-lg-12">
+					<h4>{{'layout.checklist.sections.seo'|trans({}, 'Moonmetrics')}}</h4>
+					<h5>{{'layout.checklist.sections.keyword.density'|trans({}, 'Moonmetrics')}}</h5>
+					<ul class="list-group">
+			  			<li class="list-group-item">
+			    				<span id="seo_keyword_density_about" class="badge">
+			    					{% if seo.keywordDensity.about|length %}
+				    					{% for key, item in seo.keywordDensity.about|slice(0,5) %}
+					  				    {{'"' ~ key|trim ~ '"'}}
+					  				{% endfor %}
+								{% else %}
+					  				{{'misc.na'|trans({}, 'Moonmetrics')}}
+				  				{% endif %}
+			  				</span>
+			   				 {{'layout.checklist.items.seo.keyword.density.about'|trans({}, 'Moonmetrics')}}
+						</li>
+			  			<li class="list-group-item">
+			    				<span id="seo_keyword_density_video" class="badge">
+			    					{% if seo.keywordDensity.video|length %}
+									{% for key, item in seo.keywordDensity.video|slice(0,5) %}
+					  				    {{'"' ~ key|trim ~ '"'}}
+					  				{% endfor %}
+								{% else %}
+					  				{{'misc.na'|trans({}, 'Moonmetrics')}}
+				  				{% endif %}
+			  				</span>
+			   				 {{'layout.checklist.items.seo.keyword.density.video'|trans({}, 'Moonmetrics')}}
+						</li>
+			  			<li class="list-group-item">
+			    				<span id="seo_keyword_density_playlist" class="badge">
+				  				{% if seo.keywordDensity.playlist|length %}
+				    					{% for key, item in seo.keywordDensity.playlist|slice(0,5) %}
+					  				    {{'"' ~ key|trim ~ '"'}}
+					  				{% endfor %}
+				  				{% else %}
+					  				{{'misc.na'|trans({}, 'Moonmetrics')}}
+				  				{% endif %}
+			  				</span>
+			   				 {{'layout.checklist.items.seo.keyword.density.playlist'|trans({}, 'Moonmetrics')}}
+						</li>
+					</ul>
+					<h5>{{'layout.checklist.sections.readability.index'|trans({}, 'Moonmetrics')}}</h5>
+					<ul class="list-group">
+			  			<li class="list-group-item">
+							{% set check_item = seo.readabilityIndex.about %}
+			  				{% if check_item %}
+								{% set check_badge = 'badge-success' %}
+								{% set check_icon = 'ok' %}
+							{% else %}
+								{% set check_badge = 'badge-danger' %}
+								{% set check_icon = 'remove' %}
+			  				{% endif %}
+			    				<span id="seo_readability_index_about" class="badge {{check_badge}}"><span class="glyphicon glyphicon-{{check_icon}}"></span></span>
+			   				 {{'layout.checklist.items.seo.readability.index.about'|trans({}, 'Moonmetrics')}}
+						</li>
+			  			<li class="list-group-item">
+			    				{% set check_item = seo.readabilityIndex.video %}
+			  				{% if check_item %}
+								{% set check_badge = 'badge-success' %}
+								{% set check_icon = 'ok' %}
+							{% else %}
+								{% set check_badge = 'badge-danger' %}
+								{% set check_icon = 'remove' %}
+			  				{% endif %}
+			    				<span id="seo_readability_index_video" class="badge {{check_badge}}"><span class="glyphicon glyphicon-{{check_icon}}"></span></span>
+			   				 {{'layout.checklist.items.seo.readability.index.video'|trans({}, 'Moonmetrics')}}
+						</li>
+			  			<li class="list-group-item">
+			    				{% set check_item = seo.readabilityIndex.playlist %}
+			  				{% if check_item %}
+								{% set check_badge = 'badge-success' %}
+								{% set check_icon = 'ok' %}
+							{% else %}
+								{% set check_badge = 'badge-danger' %}
+								{% set check_icon = 'remove' %}
+			  				{% endif %}
+			    				<span id="seo_readability_index_playlist" class="badge {{check_badge}}"><span class="glyphicon glyphicon-{{check_icon}}"></span></span>
+			   				 {{'layout.checklist.items.seo.readability.index.playlist'|trans({}, 'Moonmetrics')}}
+						</li>
+					</ul>
+					<h5>{{'layout.checklist.sections.backlinks'|trans({}, 'Moonmetrics')}}</h5>
+					<ul class="list-group">
+			  			<li class="list-group-item" style="height: auto !important;">
+							{% set check_item = seo.backlinks.featured|slice(0,10) %}
+			  				{% if check_item|length > 0 %}
+								{% set check_badge = 'badge-success' %}
+							{% else %}
+								{% set check_badge = 'badge-danger' %}
+			  				{% endif %}
+		    					<div class="pull-right col-sm-4" style="height: auto !important;">
+		    					{% for channel in check_item %}
+			    						<a href="{{path('youtube_c', {q : channel.getPlatformChannelId})}}">
+			    					    {{channel.title}}</a>
+			    					    {% if not loop.last %}, {% endif %}
+		    					{% endfor %}
+		    					</div>
+		    					<span id="seo_backlinks_featured" class="badge {{check_badge}}">{{seo.backlinks.featured|length}}</span>
+			   				 {{'layout.checklist.items.seo.backlinks.featured'|trans({}, 'Moonmetrics')}}
+						</li>
+					</ul>
+				</div>
+			</div>
+			<div class="row">
+				<br>
+				<div class="col-lg-12">
+					<h4>{{'layout.checklist.sections.averages'|trans({}, 'Moonmetrics')}}</h4>
+					<ul class="list-group">
+			  			<li class="list-group-item">
+			    				<span id="averages_time_between_uploads" class="badge"></span>
+			   				 {{'layout.checklist.items.averages.time.between.uploads'|trans({}, 'Moonmetrics')}}
+						</li>
+			  			<li class="list-group-item">
+			    				<span id="averages_title" class="badge">{{averages.title  ~ ' ' ~ 'layout.unit.characters'|trans({}, 'Moonmetrics')}}</span>
+			   				 {{'layout.checklist.items.averages.title'|trans({}, 'Moonmetrics')}}
+						</li>
+			  			<li class="list-group-item">
+			    				<span id="averages_description" class="badge">{{averages.description  ~ ' ' ~ 'layout.unit.characters'|trans({}, 'Moonmetrics')}}</span>
+			   				 {{'layout.checklist.items.averages.description'|trans({}, 'Moonmetrics')}}
+						</li>
+			  			<li class="list-group-item">
+			    				<span id="averages_duration" class="badge"></span>
+			   				 {{'layout.checklist.items.averages.duration'|trans({}, 'Moonmetrics')}}
+						</li>
+			  			<li class="list-group-item">
+			    				<span id="averages_likes" class="badge">{{averages.likes}}</span>
+			   				 {{'layout.checklist.items.averages.likes'|trans({}, 'Moonmetrics')}}
+						</li>
+			  			<li class="list-group-item">
+			    				<span id="averages_dislikes" class="badge">{{averages.dislikes}}</span>
+			   				 {{'layout.checklist.items.averages.dislikes'|trans({}, 'Moonmetrics')}}
+						</li>
+			  			<li class="list-group-item">
+			    				<span id="averages_ratio_likes_dislikes" class="badge">{{averages.ratio_likes_dislikes}}</span>
+			   				 {{'layout.checklist.items.averages.ratio.likes.dislikes'|trans({}, 'Moonmetrics')}}
+						</li>
+			  			<li class="list-group-item">
+			    				<span id="averages_views" class="badge">{{averages.views}}</span>
+			   				 {{'layout.checklist.items.averages.views'|trans({}, 'Moonmetrics')}}
+						</li>
+			  			<li class="list-group-item">
+			    				<span id="averages_comments" class="badge">{{averages.comments}}</span>
+			   				 {{'layout.checklist.items.averages.comments.in.video'|trans({}, 'Moonmetrics')}}
+						</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+		
+	</div>
+{% endblock %}
+
+{% block last_body %}
+	{% import "AcceseoMoonmetricsBundle:Macros:search.html.twig" as search_js %}
+	{{search_js.channel_search('channelForm', 'placeholder')}}
+
+	{% import "AcceseoMoonmetricsBundle:Macros:humanify.html.twig" as humanify_js %}
+	{{humanify_js.humanify('#averages_duration', averages.duration)}}
+	{{humanify_js.humanify('#averages_time_between_uploads', averages.time_between_uploads)}}
+{% endblock %}

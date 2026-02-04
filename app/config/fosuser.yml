@@ -1,0 +1,7 @@
+fos_user:
+    db_driver: orm
+    firewall_name: secure
+    user_class: Acceseo\MoonmetricsBundle\Entity\User
+    registration:
+        confirmation:
+            enabled:    false

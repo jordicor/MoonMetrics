@@ -1,0 +1,60 @@
+{% extends "AcceseoMoonmetricsBundle:Default:layout.html.twig" %}
+{% trans_default_domain 'FOSUserBundle' %}
+
+{% block css_extra %}
+  <link href="{{asset('bundles/acceseomoonmetrics/css/bootstrap-social.css')}}" rel="stylesheet">
+  <link href="//netdna.bootstrapcdn.com/font-awesome/4.0.3/css/font-awesome.min.css" rel="stylesheet">
+{% endblock %}
+
+{% block contents %}
+  {% if error %}
+    <div>{{ error|trans}}</div>
+  {% endif %}
+<div class="col-lg-6">
+  <form role="form" class="form-horizontal " action="{{ path("fos_user_security_check") }}" method="post">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token }}" />
+    <div class="form-group">
+      <label for="username" class="col-xs-4 control-label">
+        {{ 'security.login.username'|trans }}
+      </label>
+      <div class="col-xs-6">
+        <input type="text" class="form-control" id="username" name="_username" value="{{ last_username }}" required="required" />
+      </div>
+    </div> 
+    <div class="form-group">
+      <label for="password" class="col-xs-4 control-label">
+        {{ 'security.login.password'|trans }}
+      </label>
+      <div class="col-xs-6">
+        <input type="password" class="form-control" id="password" name="_password" required="required" />
+      </div>
+    </div> 
+    <div class="form-group">
+      <label for="remember_me" class="col-xs-4 control-label">
+        {{ 'security.login.remember_me'|trans }}
+      </label>
+      <div class="col-xs-3 checkbox">
+        <input type="checkbox" id="remember_me" name="_remember_me" value="on" />
+      </div>
+    </div> 
+    <br>
+    <div class="col-sm-offset-6 col-xs-2">
+      <input class="btn btn-lg btn-success" role="button" id="_submit" type="submit" value="{{ 'security.login.submit'|trans}}" />
+    </div>
+  </form>
+</div>
+  <div class="col-lg-6">
+    <div class="row">
+        <a class="btn btn-block btn-social btn-facebook" href="{{ hwi_oauth_login_url('facebook') }}">
+         <i class="fa fa-facebook"></i> {{ 'registration.connect.fb'|trans({}, 'Moonmetrics') }}
+        </a>
+    </div>
+    <br>
+    <div class="row">
+        <a class="btn btn-block btn-social btn-linkedin" href="{{ hwi_oauth_login_url('linkedin') }}">
+         <i class="fa fa-linkedin"></i> {{ 'registration.connect.li'|trans({}, 'Moonmetrics') }}
+        </a>
+    </div>
+</div>
+{% endblock %}
+

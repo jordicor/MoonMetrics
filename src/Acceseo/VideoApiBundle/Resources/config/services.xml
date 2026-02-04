@@ -1,0 +1,29 @@
+<?xml version="1.0" ?>
+
+<container xmlns="http://symfony.com/schema/dic/services"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://symfony.com/schema/dic/services http://symfony.com/schema/dic/services/services-1.0.xsd">
+
+    <parameters>
+        <parameter key="acceseo.videoapi.youtube.appname">Moonmetrics</parameter>
+        <parameter key="acceseo.videoapi.youtube.developerkey">YOUR_YOUTUBE_API_KEY</parameter>
+    </parameters>
+    
+
+    <services>
+        <service id="acceseo.videoapi.google.api" class="Acceseo\VideoApiBundle\Services\GoogleApiService">
+            <argument>%acceseo.videoapi.youtube.appname%</argument>
+            <argument>%acceseo.videoapi.youtube.developerkey%</argument>
+        </service>
+        <service id="acceseo.videoapi.youtube.scraper" class="Acceseo\VideoApiBundle\Services\YoutubeScrapingService">
+        </service>
+        <service id="acceseo.videoapi.youtube.proxy" class="Acceseo\VideoApiBundle\Services\YoutubeProxyService">
+            <argument type="service" id="acceseo.videoapi.google.api"/>
+            <argument type="service" id="acceseo.moonmetrics.utils"/>
+            <argument type="service" id="doctrine.orm.entity_manager"/>
+            <argument type="service" id="event_dispatcher"/>
+            <argument type="service" id="acceseo.moonmetrics.ranking"/>
+        </service>
+    </services>
+
+</container>

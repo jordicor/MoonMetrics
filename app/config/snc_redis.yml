@@ -1,0 +1,9 @@
+snc_redis:
+    clients:
+        default:
+            type: predis
+            alias: default
+            dsn: redis://localhost
+            options:
+                profile: 2.8
+            logging: %kernel.debug%

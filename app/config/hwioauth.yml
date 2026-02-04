@@ -1,0 +1,35 @@
+hwi_oauth:
+    # name of the firewall in which this bundle is active, this setting MUST be set
+    firewall_name: secure
+    connect:
+        confirmation: true
+        # account_connector: hwi_oauth.user.provider.fosub_bridge
+        # registration_form_handler: hwi_oauth.registration.form.handler.fosub_bridge
+        registration_form: fos_user.registration.form
+
+    resource_owners:
+        facebook:
+            type:                facebook
+            client_id:           YOUR_FACEBOOK_APP_ID
+            client_secret:       YOUR_FACEBOOK_APP_SECRET
+            scope:               email
+        linkedin:
+            type:                linkedin
+            client_id:           YOUR_LINKEDIN_CLIENT_ID
+            client_secret:       YOUR_LINKEDIN_CLIENT_SECRET
+            scope:               "r_basicprofile,r_emailaddress"
+
+    fosub:
+        # try 30 times to check if a username is available (foo, foo1, foo2 etc)
+        username_iterations: 30
+
+        # mapping between resource owners (see below) and properties
+        properties:
+            facebook: facebook_id
+            linkedin: linkedin_id
+
+    http_client:
+        timeout:       5
+        verify_peer:   false
+        ignore_errors: true
+        max_redirects: 5

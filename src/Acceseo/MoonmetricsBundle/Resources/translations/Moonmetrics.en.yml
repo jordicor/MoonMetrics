@@ -1,0 +1,167 @@
+registration:
+    connect:
+        fb: 'Connect with Facebook'
+        li: 'Connect with LinkedIn'
+layout:
+    title: 'Moonmetrics'
+    total:
+        uploads: 'Total uploads'
+        views: 'Total views'
+        comments: 'Total comments'
+        subscribers: 'Subscribers'
+        time: 'Upload time'
+    video:
+        channel: 'Channel'
+        favorites: 'Times favorited'
+        likes: 'Times liked'
+        dislikes: 'Times disliked'
+        duration: 'Duration'
+    about:
+        videos: 'About the videos'
+        channel: 'About the channel'
+        video: 'About the video'
+    average:
+        duration: 'Average duration'
+        title: 'Average title length'
+        description: 'Average description length'
+        time:
+            between:
+                uploads: 'Average time between uploads'
+    graph:
+        views: 'Views'
+        subscribers: 'Subscribers'
+        comments: 'Comments'
+        likes: 'Likes'
+    stats:
+        last:
+            30: 'Last 30 statistics'
+        header:
+            channel:
+                date: 'Date'
+                views: 'Views'
+                subscribers : 'Subscribers'
+                comments : 'Comments'
+            video:
+                date: 'Date'
+                views: 'Views'
+                favorites: 'Favorites'
+                comments: 'Comments'
+                likes: 'Likes'
+                dislikes: 'Dislikes'
+    checklist:
+        sections:
+            global:
+                info: 'Global Info'
+            branding: 'Branding'
+            content: 'Content'
+            averages: 'Averages'
+            seo: 'SEO'
+            keyword:
+                density: 'Keyword density'
+            readability:
+                index: 'Readability index'
+            backlinks: 'Backlinks'
+        items:
+            global:
+                info:
+                    detected:
+                        language: "Detected language"
+            last:
+                month:
+                    total:
+                        views: "Last month's views"
+                    earnings:
+                        estimated: "Last month's earnings estimated"
+            branding:
+                thumbnail: 'Thumbnail'
+                banner:
+                    image: 'Channel Art header'
+                unsubscribed:
+                    trailer: 'Custom Trailer'
+                description: 'Text in About'
+                keywords: 'Keywords'
+                show:
+                    related:
+                        channels: 'Show Related Channels'
+                    browse:
+                        view: 'Show Browse View'
+                featured:
+                    channels:
+                        urls: 'Social Featured Channels'
+                header:
+                    links:
+                        custom: 'Custom Links'
+                        social: 'Social media links in Custom Links'
+                        subscribe: 'Subscribe link in Custom Links'
+                video:
+                    descriptions:
+                        links:
+                            social: 'Social media links in Video descriptions'
+                            subscribe: 'Subscribe link in Video descriptions'
+                contact:
+                    email: 'Contact email'
+            content:
+                playlists: 'Playlists'
+                playlist:
+                    items: 'Average videos per playlist'
+                    descriptions: 'Playlist descriptions'
+                duration:
+                    juice: 'Duration juice'
+            seo:
+                keyword:
+                    density:
+                        about: 'Text in about'
+                        video: 'Text in last video'
+                        playlist: 'Text in last playlist'
+                readability:
+                    index:
+                        about: 'Text in about'
+                        video: 'Text in last video'
+                        playlist: 'Text in last playlist'
+                backlinks:
+                    featured: 'Backlinks from featured channels'
+            averages:
+                time.between.uploads: 'Time between uploads'
+                title: 'Title text length'
+                description: 'Description text length'
+                duration: 'Duration time'
+                likes: 'Likes'
+                dislikes: 'Dislikes'
+                ratio.likes.dislikes: 'Ratio likes/dislikes'
+                views: 'Views'
+                comments.in.video: 'Comments in video'
+                time.to.reach.average.views: 'Time to reach average views'
+            total:
+                subscribers: 'Total subscribers'
+    search:
+        misc:
+            go: 'Go!'
+        channel:
+            placeholder: 'Youtube user, id or title of the channel'
+            header: 'Youtube user, id or title of the channel'
+        video:
+            placeholder: 'Url of the video'
+            header: 'Url of the video'
+    unit:
+        characters: 'characters'
+    navigation:
+        home: 'Home'
+        login: 'Login'
+        logout: 'Logout'
+        register: 'Register'
+        greetings: 'Greetings %user%!'
+
+    notice:
+        indexall:
+            work.in.progress: 'Now we are fetching data, depending on the size of the channel this could take a while, please come back later'
+        no:
+            videos:
+                indexed: "We don't have indexed this channel's videos yet, if yout want us to do it right now just click"
+    danger:
+        maximum:
+            fresh:
+                requests:
+                    reached: 'Your fresh data and index all requests quota has been reached'
+misc:
+    here: 'here'
+    na: 'N/A'

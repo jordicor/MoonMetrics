@@ -1,0 +1,7 @@
+{% macro humanify(selector, value) %}
+<script type="text/javascript">
+	$(document).ready(function() {
+		$().humanify({ selector: {{ (selector is defined ? '\''~selector~'\'' : 'undefined')|raw }}, seconds:{{value}}, locale : '{{ app.request.locale }}', round : 'true'});
+	});
+</script>
+{% endmacro %}

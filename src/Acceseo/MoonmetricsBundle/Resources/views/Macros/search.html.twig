@@ -1,0 +1,39 @@
+{% macro channel_search(form_id, placeholder) %}
+<script type="text/javascript">
+  var youtube_c_stats_base_url = "{{path('youtube_c', {q : 'placeholder'})}}";
+  var placeholder_c = '{{placeholder}}';
+  $(document).ready(function() {
+          $('#{{form_id}}').submit(function(){
+            var channel_title = $('#{{form_id}}-input').val();
+            var action = youtube_c_stats_base_url.replace(placeholder_c, channel_title);
+        $(this).attr('action', action); 
+      return true;
+    });
+  });
+</script>
+{% endmacro %}
+
+{% macro video_search(form_id, placeholder) %}
+<script type="text/javascript">
+  var youtube_v_stats_base_url = "{{path('youtube_v', {video_id : 'placeholder'})}}";
+  var placeholder_v = '{{placeholder}}';
+  $(document).ready(function() {
+    $('#{{form_id}}').submit(function(){
+        var video_url = $('#{{form_id}}-input').val();
+        var hashes =  video_url.slice(video_url.indexOf('?') + 1).split('&');
+        var video_id = '';
+        console.log(hashes);
+        for(var i = 0; i < hashes.length; i++){
+          var hash = hashes[i].split('=');
+          if(hash[0]=='v'){
+          video_id = hash[1];
+            break;
+          }
+        }
+        var action = youtube_v_stats_base_url.replace(placeholder_v,video_id);
+        $(this).attr('action', action); 
+        return true;
+    });
+  });
+</script>
+{% endmacro %}

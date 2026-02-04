@@ -1,0 +1,203 @@
+{% extends "AcceseoMoonmetricsBundle:Default:layout.html.twig" %}
+
+{% block js_extra %}
+<script src="/bundles/acceseomoonmetrics/js/combined.min.js"></script>
+<script>
+  $( function() {
+    $('.pretty-number').prettyNumber();
+  });
+</script>
+{% endblock %}
+
+{% block contents %}
+{% if registration_confirmed %}
+<div class="mar-10-t alert alert-success alert-dismissable">
+  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+  {{ 'registration.confirmed'|trans({'%username%': app.user.username}, 'FOSUserBundle') }} </div>
+{% endif %}
+<div class="row">
+  <div class="col-md-8"></div>
+  <div class="col-md-3 social pull-right">
+    <h3>Follow!</h3>
+    <ul id="social-icons" class="pull-right">
+      {# <li class="rss"><a href="#"><span>RSS</span></a></li> #}
+      <li class="fb"><a href="https://www.facebook.com/moonmetrics" rel="nofollow" target = "_blank" alt = "MoonMetrics Facebook" title = "MoonMetrics Facebook Profile"><span>Facebook</span></a></li>
+      <li class="tw"><a href="https://twitter.com/moonmetrics" rel="nofollow" target = "_blank" alt = "MoonMetrics Twitter" title = "MoonMetrics Twitter Profile"><span>Twitter</span></a></li>
+      {# <li class="yo"><a href="https://www.youtube.com/moonmetrics" rel="nofollow" target = "_blank" alt = "MoonMetrics Youtube" title = "MoonMetrics Youtube Profile"><span>Youtube</span></a></li> #}
+    </ul>
+  </div>
+</div>
+<div class="row" id="youtuber-content">
+  <div class="col-md-4"><img src="{{asset('bundles/acceseomoonmetrics/images/youtuber.jpg')}}" alt="Youtuber" /></div>
+  <div class="col-md-8">
+    <div class="row">
+      <h1>Become a <strong>Professional Youtuber!</strong></h1>
+      <form id="channelForm" role="form" method="GET"  class="input-group  input-group-lg">
+        <!--<label for="channelForm-input">{{'layout.search.channel.header'|trans({}, 'Moonmetrics')}}</label>-->
+        <input type="text" id="channelForm-input" class="form-control" placeholder="{{'layout.search.channel.placeholder'|trans({}, 'Moonmetrics')}}">
+        <span class="input-group-btn">
+        <button id="btn-channel" type="submit" class="btn btn-default input-group-addon"><span class="glyphicon glyphicon-search"></span> <!--{{'layout.search.misc.go'|trans({}, 'Moonmetrics')}}--></button>
+        </span>
+      </form>
+    </div>
+    <div class="row" id="last-searches">
+      <h3>Trending Youtube Channels</h3>
+      <ul>
+        <li><a href="http://moonmetrics.com/youtube/stats/c/holasoygerman">Hola Soy German</a></li>
+        <li><a href="http://moonmetrics.com/youtube/stats/c/andro4all">Andro4all</a></li>
+        <li><a href="http://moonmetrics.com/youtube/stats/c/crowdat">Relaxing music</a></li>
+        <li><a href="http://moonmetrics.com/youtube/stats/c/PewDiePie">PewDiePie</a></li>
+      </ul>
+    </div>
+    {# <div class="row tryit">
+      <h3>Frase aún por decidir para que se apunten now!</h3>
+      <p>
+        <button class="btn btn-tryit">Try it free now</button>
+      </p>
+    </div> #}
+    
+    <!--<div class="col-lg-6">
+   <form id="videoForm" role="form">
+     <div class="form-group">
+  <label for="videoForm-input">{{'layout.search.video.header'|trans({}, 'Moonmetrics')}}</label>
+  <input type="text" id="videoForm-input" class="form-control" placeholder="{{'layout.search.video.placeholder'|trans({}, 'Moonmetrics')}}">
+     </div>
+     <button id="btn-video" type="submit" class="btn btn-success">{{'layout.search.misc.go'|trans({}, 'Moonmetrics')}}</button>
+   </form>
+ </div>--> 
+  </div>
+</div>
+{# <div class="col-md-12 bg-blue" id="dreams">
+  <h2>Make your <strong>DREAMS</strong> true  becoming a <strong>YOUTUBE STAR</strong> using our smart tools. </h2>
+  <div class="row tryitvideo">
+
+<div id="player"></div>
+<script>
+var tag = document.createElement('script');
+tag.src = "https://www.youtube.com/iframe_api";
+var firstScriptTag = document.getElementsByTagName('script')[0];
+firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+// 3. Create an <iframe> (and YouTube player)
+//    after the API code downloads.
+var player;
+function onYouTubeIframeAPIReady() {
+    player = new YT.Player('player', {
+        height: '390',
+        width: '640',
+        videoId: '{{video}}',
+        events: {
+            'onReady': onPlayerReady,
+        }
+    });
+}
+
+function onPlayerReady(event) { }
+</script>
+
+    <p>
+      <button class="btn btn-tryit">Try it free now</button>
+    </p>
+    <h3>Create your own fan subscribers community, reach unveliable 
+      traffic views and your profession will become a game. </h3>
+  </div>
+</div>
+#}
+{# <div class="col-md-12" id="checklist">
+  <h2>Do the checklist for your own Youtube Channel</h2>
+  <p><img src="{{asset('bundles/acceseomoonmetrics/images/crowdat.png')}}" alt="crowdat" /></p>
+</div> #}
+<div class="col-md-12" id="features">
+  <div class="row">
+    <h2>FEATURES:</h2>
+    {# <div class="col-md-3"><img src="{{asset('bundles/acceseomoonmetrics/images/features/final.png')}}" alt="Final Score" />
+      <h3><a href="#">FINAL SCORE</a></h3>
+      <p>Puntuación final de la estrategia global seguida en tu canal Youtube</p>
+    </div>
+    <div class="col-md-3"><img src="{{asset('bundles/acceseomoonmetrics/images/features/kpi.jpg')}}" alt="Final Score" />
+      <h3><a href="#">KPI Monitoring</a></h3>
+      <p>Indicadores clave de tu canal para que puedas verlos de un vistazo megachachi</p>
+    </div>
+    <div class="col-md-3"><img src="{{asset('bundles/acceseomoonmetrics/images/features/planto.jpg')}}" alt="Final Score" />
+      <h3><a href="#">PLAN TO ACTION</a></h3>
+      <p>Mediante nuestras  recomendaciones empieze a posicionarse bien </p>
+    </div>
+    <div class="col-md-3"><img src="{{asset('bundles/acceseomoonmetrics/images/features/report.png')}}" alt="Final Score" />
+      <h3><a href="#">Reports and PDF</a></h3>
+      <p>Descargue nuestros  informes fáciles  de personalizar  para sus clientes. </p>
+    </div> #}
+    <div class="col-md-3"><img src="{{asset('bundles/acceseomoonmetrics/images/features/stats.jpg')}}" alt="Final Score" />
+      <h3><a href="#">YOUTUBE STATS</a></h3>
+      <p>Be aware of everything that’s going on YouTube, and discover your favorite Youtubers success.</p>
+    </div>
+    <div class="col-md-3"><img src="{{asset('bundles/acceseomoonmetrics/images/features/future.jpg')}}" alt="Final Score" />
+      <h3><a href="#">FUTURE PROJECTIONS</a></h3>
+      <p>Do you want to know when will you reach 1 million subscribers? Come on, just one little step to achieve your goals.</p>
+    </div>
+    <div class="col-md-3"><img src="{{asset('bundles/acceseomoonmetrics/images/features/estimated.jpg')}}" alt="Final Score" />
+      <h3><a href="#">ESTIMATED EARNINGS</a></h3>
+      <p>Do you want to know how your neighbor got a brand new Ferrari? Find out how much your favorite Youtubers earn.</p>
+    </div>
+    <div class="col-md-3"><img src="{{asset('bundles/acceseomoonmetrics/images/features/tag.jpg')}}" alt="Final Score" />
+      <h3><a href="#">BACKLINKS</a></h3>
+      <p>There are many people sending traffic to you through related channels, find them and interact with them.</p>
+    </div>
+  </div>
+</div>
+{# <div class="col-md-12 bg-blue" id="youtube-stats">
+  <h2>YOUTUBE <strong>STATS</strong></h2>
+  <div id="first-stats">
+    <div class="row">
+      <div class="col-md-10">
+        <div class="row">
+          <div class="col-md-2"> <a href="#" class="thumbnail"> <img src="https://yt3.ggpht.com/-rJq9gk1QIis/AAAAAAAAAAI/AAAAAAAAAAA/Kx4wkvKOfxY/s88-c-k-no/photo.jpg" alt="PewDiePie"></img> </a> </div>
+          <div class="col-md-10">
+            <h4><a href="http://www.youtube.com/channel/UC-lHJZR3Gqxm24_Vd_AJ5Yw">PewDiePie</a> (April 29, 2010 06:54) <a href="/beta/youtube/c/UC-lHJZR3Gqxm24_Vd_AJ5Yw/checklist"><span class="glyphicon glyphicon-check"></span></a></h4>
+            <p>Businessy stuff: business dot pewdiepie at gmail dot com</p>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-12 stat-boxes">
+            <div class="col-md-4 stat-box">
+              <h4>Views last 30 days</h4>
+              <h3><span class="pretty-number"> {{last_month_views}} </span></h3>
+            </div>
+            <div class="col-md-4 stat-box">
+              <h4>Total suscribers</h4>
+              <h3><span class="pretty-number"> {{last_month_subscribers}} </span></h3>
+            </div>
+            <div class="col-md-4 stat-box">
+              <h4>Estimated Earnings</h4>
+              <h3 id="estimated"><span class="pretty-number">{{last_month_estimation.min}}</span>-<span class="pretty-number">{{last_month_estimation.max}}</span>$</h3>
+
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-2" id="metrics-ranks">
+        <h4>Metrics Ranks</h4>
+        <h3>75</h3> 
+      </div>
+    </div>
+    <!-- fin de first stats block --> 
+  </div>
+#}
+{# <div class="row tryit">
+      <div class="col-md-8">
+      <h3>Frase aún por decidir para que se apunten now!</h3>
+      </div>
+      <div class="col-md-4">
+      <p>
+        <button class="btn btn-tryit">Try it free now</button>
+      </p>
+      </div>
+    </div> #}
+</div>
+{% endblock %}
+
+
+{% block last_body %}
+	{% import "AcceseoMoonmetricsBundle:Macros:search.html.twig" as search_js %}
+	{{search_js.channel_search('channelForm', 'placeholder')}}
+	{{search_js.video_search('videoForm', 'placeholder')}}
+{% endblock %}

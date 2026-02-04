@@ -1,0 +1,48 @@
+<?xml version="1.0" ?>
+
+<container xmlns="http://symfony.com/schema/dic/services"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://symfony.com/schema/dic/services http://symfony.com/schema/dic/services/services-1.0.xsd">
+    
+
+    <services>
+        <service id="acceseo.moonmetrics.utils" class="Acceseo\MoonmetricsBundle\Services\UtilsService">
+        </service>
+        <service id="kernel.listener.fresh_data_request_bouncer" class="Acceseo\MoonmetricsBundle\EventListener\RequestListener">
+            <argument type="service" id="router"/>
+            <argument type="service" id="service_container"/>
+            <argument type="service" id="session"/>
+            <argument type="service" id="doctrine.orm.entity_manager"/>
+            <tag name="kernel.event_listener" event="kernel.request" method="onKernelRequest"/>
+        </service>
+        <service id="acceseo.moonmetrics.bitly.proxy" class="Acceseo\MoonmetricsBundle\Services\BitlyProxyService">
+            <argument type="service" id="RukbatBitly"/>
+        </service>
+        <service id="acceseo.moonmetrics.mq" class="Acceseo\MoonmetricsBundle\Services\MessageQueueService">
+            <argument type="service" id="acceseo.moonmetrics.redis.proxy"/>
+            <argument key="chunk_size">25</argument>
+        </service>
+        <service id="acceseo.moonmetrics.redis.proxy" class="Acceseo\MoonmetricsBundle\Services\RedisProxyService">
+            <argument type="service" id="service_container"/>
+            <argument key="client">default</argument>
+        </service>
+        <service id="autoregister_user_provider" class="Acceseo\MoonmetricsBundle\Security\Core\User\FOSUBUserProvider">
+            <argument type="service" id="fos_user.user_manager"/>
+            <argument type="collection">
+                <argument key="facebook">facebook_id</argument>
+                <argument key="linkedin">linkedin_id</argument>
+            </argument>
+        </service>
+        <service id="acceseo.moonmetrics.channel.discovery" class="Acceseo\MoonmetricsBundle\EventListener\ChannelDiscoveryListener">
+            <argument type="service" id="acceseo.moonmetrics.mq"/>
+            <tag name="kernel.event_listener" event="acceseo.events.channel.discovery" method="onDiscoveryEvent" />
+        </service> <!-- 
+        <service id="acceseo.twig.acceseo_math" class="Acceseo\MoonmetricsBundle\Twig\MathExtension">
+            <tag name="twig.extension"/>
+        </service>  -->
+        <service id="acceseo.moonmetrics.ranking" class="Acceseo\MoonmetricsBundle\Services\RankingService">
+            <argument type="service" id="doctrine.orm.entity_manager"/>
+            <argument type="service" id="acceseo.moonmetrics.mq"/>
+        </service>
+    </services>
+</container>
